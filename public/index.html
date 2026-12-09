@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PostGIS — вебкарта району університету</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Вебкарта району університету</h1>
+      <p>Дані з PostgreSQL + PostGIS</p>
+    </div>
+    <div id="connectionStatus" class="status">Перевірка з’єднання…</div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Кластери закладів</h2>
+        <label for="eps">Відстань eps, м</label>
+        <select id="eps">
+          <option value="50">50 м</option>
+          <option value="100" selected>100 м (варіант №10)</option>
+          <option value="200">200 м</option>
+        </select>
+        <p id="clusterInfo" class="info">Завантаження закладів…</p>
+      </section>
+
+      <section class="panel">
+        <h2>Об’єкти в радіусі</h2>
+        <label for="radius">Радіус, м</label>
+        <input id="radius" type="number" min="1" step="1" value="400">
+        <p class="hint">Для студента №10: R = 400 м.</p>
+        <button id="universityButton" type="button">Від університету</button>
+        <p id="withinInfo" class="info">Натисніть кнопку або виберіть точку на карті.</p>
+        <ol id="withinList" class="within-list"></ol>
+      </section>
+      <p class="map-hint">Клацніть на карті, щоб знайти об’єкти навколо вибраної точки.</p>
+    </aside>
+
+    <section class="map-area">
+      <div id="map" aria-label="Інтерактивна карта"></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/app.js"></script>
+</body>
+</html>
